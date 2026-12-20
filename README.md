@@ -1,54 +1,42 @@
-# 👻GhostTouch
+# 👻 GhostTouch
 
-**GhostTouch** is a futuristic desktop interaction tool that lets you control your computer using finger movements captured via your webcam — no physical contact needed.
+Control your desktop pointer with one hand and a webcam. GhostTouch uses MediaPipe for hand landmarks, OpenCV for the camera preview, and PyAutoGUI for mouse input on your primary display.
 
-## 🚀 Features
+## 🚀 Quick start
 
-- 📷 Real-time hand and finger tracking using your webcam
-- 🖱️ Finger-based cursor movement (air mouse)
-- 👆 Custom gesture detection (e.g., pinch to click)
-- ⚡ Smooth, responsive desktop control
-- 💻 Cross-platform (Windows, macOS, Linux)
-
-## 🧠 How It Works
-
-GhostTouch uses [MediaPipe](https://google.github.io/mediapipe/) for high-precision hand tracking, and [PyAutoGUI](https://pyautogui.readthedocs.io/en/latest/) to simulate system input (mouse movement and clicks).
-
-## 📦 Installation
-
-Make sure Python 3.8+ is installed, then:
+You’ll need Python with Tkinter, a webcam, and a desktop session that allows simulated mouse input.
 
 ```bash
-git clone https://github.com/yourusername/GhostTouch.git
+git clone https://github.com/aswathraj01/GhostTouch.git
 cd GhostTouch
-pip install -r requirements.txt
-
+python -m venv .venv
 ```
-## ▶️ Usage
 
-Run the main script:    python ghosttouch.py
+Activate the environment: use `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on macOS/Linux.
 
+```bash
+python -m pip install -r requirements.txt
+python ghosttouch.py
+```
 
-### 📁 Project Structure
+If MediaPipe has no `solutions` attribute, use a version compatible with your Python installation that still includes the legacy `mp.solutions.hands` API.
 
-<pre>GhostTouch/
-├── ghosttouch.py           # Main app loop
-├── gestures.py             # Gesture detection logic
-├── controller.py           # System control interface
-├── utils.py                # Smoothing, filters, helpers
-├── assets/                 # (Optional) UI overlays or icons
-└── README.md               # Project documentation</pre>
+## 🖐️ Controls
 
+Adjust the pinch distance, scroll threshold, and click cooldown, then select **Start GhostTouch**. Try it over a blank area first: gestures send real mouse input.
 
+| Gesture | Action |
+| --- | --- |
+| Move your index finger | Move the pointer |
+| Pinch index finger and thumb | Left-click |
+| Pinch middle finger and thumb | Right-click |
+| Move your index finger vertically past the threshold | Scroll |
+| Press **Q** with the camera preview focused | Quit |
 
-### ✨ Future Plans
+## 🧰 Code and testing
 
-    🤏 Pinch to click
-    ✌️ Two-finger swipe for scrolling
-    📐 Adjustable sensitivity and gesture zones
-    🎥 Webcam feed overlay with gesture markers
+- `ghosttouch.py`: webcam loop, preview, and primary-display mapping
+- `gestures.py`: click and scroll detection
+- `calibration_ui.py`: sensitivity and cooldown controls
 
-
-### 🙌 Contributing
-
-Pull requests are welcome! For major changes, please open an issue first to discuss your ideas.
+To smoke-test the setup, launch on a non-1080p display, move your index finger across the camera view, check that the pointer stays within the primary screen, and press **Q** to quit. If the camera won’t open, check camera permissions and close other apps using it. Dragging and two-hand gestures are not wired into the main app.
