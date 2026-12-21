@@ -1,4 +1,5 @@
-opencv-python
-mediapipe
+# MediaPipe Hands needs the legacy API and one NumPy 1.x-compatible OpenCV package.
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
 pyautogui
 filterpy
