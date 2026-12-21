@@ -4,7 +4,7 @@ Control your desktop pointer with one hand and a webcam. GhostTouch uses MediaPi
 
 ## 🚀 Quick start
 
-You’ll need Python with Tkinter, a webcam, and a desktop session that allows simulated mouse input.
+Use Python 3.12 with Tkinter, a webcam, and a desktop session that allows simulated mouse input. Start with a fresh virtual environment to avoid mixing OpenCV packages.
 
 ```bash
 git clone https://github.com/aswathraj01/GhostTouch.git
@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python ghosttouch.py
 ```
 
-If MediaPipe has no `solutions` attribute, use a version compatible with your Python installation that still includes the legacy `mp.solutions.hands` API.
+The requirements pin MediaPipe and OpenCV versions that work with the legacy Hands API. If an older environment reports that MediaPipe has no `solutions` attribute, create a fresh environment and reinstall from `requirements.txt`. Do not add a second OpenCV package; both provide `cv2`.
 
 ## 🖐️ Controls
 
